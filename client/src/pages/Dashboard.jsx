@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
-import ChatButton from './ChatButton';
+import ChatButton from "./ChatButton";
 
 const Dashboard = () => {
   const [username, setUsername] = useState("");
@@ -17,28 +17,26 @@ const Dashboard = () => {
 
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem("user"));
-    // console.log(JSON.parse(localStorage.getItem("user")));
-    
     if (storedUser && storedUser.username && storedUser._id) {
       setUsername(storedUser.username);
       setSellerId(storedUser._id);
       fetchSellerArtworks(storedUser._id);
+    } else {
+      setLoading(false);
     }
   }, []);
 
-  const fetchSellerArtworks = async (sellerId) => {
+  const fetchSellerArtworks = async (id) => {
     try {
-      const response = await axios.get(`http://localhost:9000/api/seller/artworks?sellerId=${sellerId}`);
-  
+      const response = await axios.get(`http://localhost:9000/api/seller/artworks?sellerId=${id}`);
       if (Array.isArray(response.data)) {
         setArtworks(response.data);
       } else {
-        console.warn("Expected an array but got:", response.data);
-        setArtworks([]); 
+        setArtworks([]);
       }
     } catch (error) {
       console.error("Error fetching artworks:", error);
-      setArtworks([]); 
+      setArtworks([]);
     } finally {
       setLoading(false);
     }
@@ -46,7 +44,7 @@ const Dashboard = () => {
 
   const handleDelete = async () => {
     if (!artworkToDelete) return;
-  
+
     try {
       await axios.delete(`http://localhost:9000/api/seller/artworks/${artworkToDelete}`);
       setArtworks((prev) => prev.filter((art) => art._id !== artworkToDelete));
@@ -61,80 +59,160 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 md:top-16 bg-gray-600 text-white p-4 z-40">
-        <h2 className="text-2xl">Welcome, {username ? username : "Seller"}!</h2>
+    <div className="min-h-screen flex flex-col bg-[#faf8f5] text-stone-900 pb-24 md:pb-0">
+      {/* Studio Header */}
+      <header className="border-b border-stone-200 bg-white">
+        <div className="mx-auto max-w-6xl px-6 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-800">
+              Artist Studio
+            </span>
+            <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold text-stone-900 mt-1">
+              Welcome, {username || "Seller"}
+            </h1>
+          </div>
+          <Link
+            to="/upload"
+            className="inline-flex items-center justify-center rounded-full bg-stone-900 px-6 py-3 text-sm font-medium text-stone-50 hover:bg-amber-900 transition-colors shadow-sm"
+          >
+            + Upload New Artwork
+          </Link>
+        </div>
       </header>
 
-      <section className="py-12">
-        <div className="container mx-auto px-4">
-          <h3 className="text-xl font-semibold mb-4">Manage Your Artworks</h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-lg shadow-md p-4">
-              <h4 className="text-lg font-semibold">Submit New Artwork</h4>
-              <p>Upload new artwork to the platform by choosing a category and adding details.</p>
-              <Link to="/upload" className="text-blue-500 hover:underline mt-4 inline-block">
-                Upload Your Artwork
-              </Link>
-            </div>
+      <section className="mx-auto max-w-6xl w-full px-6 py-12 flex-grow">
+        {message && (
+          <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
+            {message}
           </div>
+        )}
 
-          <h3 className="text-xl font-semibold mt-8">Your Artworks</h3>
-
-          {loading ? (
-            <p className="mt-4">Loading your artworks...</p>
-          ) : artworks.length === 0 ? (
-            <p className="mt-4">No artworks uploaded yet.</p>
-          ) : (
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-2 mt-4">
-              {artworks.map((art) => (
-                <div key={art._id} className="bg-white shadow-md p-4 rounded-lg">
-                  <img 
-                    src={`http://localhost:9000${art.image}`} 
-                    alt={art.name}
-                    className="w-64 h-64 object-cover rounded-lg"
-                  />
-                  <div className="p-4">
-                    <h3 className="text-xl font-semibold mb-2">{art.name}</h3>
-                    <p className="text-gray-600">{art.description}</p>
-                    <p className="text-gray-600 font-semibold">{art.category}</p>
-                    <p className="text-gray-600 font-bold">{art.currency}{art.price}</p>
-                    {artworkToDelete === art._id ? (
-                      <div className="mt-3">
-                        <p className="text-sm text-red-700 mb-2">Are you sure you want to delete this artwork?</p>
-                        <button
-                          onClick={handleDelete}
-                          className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 mr-2"
-                        >
-                          Yes, Delete
-                        </button>
-                        <button
-                          onClick={() => setArtworkToDelete(null)}
-                          className="bg-gray-300 text-gray-800 px-3 py-1 rounded hover:bg-gray-400"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                        ) : (
-                      <button
-                        onClick={() => confirmDelete(art._id)}
-                        className="mt-3 bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
-                      >
-                        Delete
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+        {/* Quick Action Card */}
+        <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="font-serif-display text-2xl font-semibold text-stone-900 mb-1">
+              Submit New Artwork
+            </h2>
+            <p className="text-sm text-stone-600">
+              Add a new piece to your portfolio by choosing a category, setting your price, and uploading an image.
+            </p>
+          </div>
+          <Link
+            to="/upload"
+            className="shrink-0 rounded-full border border-stone-300 bg-[#faf8f5] px-5 py-2.5 text-sm font-medium text-stone-800 hover:border-stone-900 transition-colors"
+          >
+            Go to Upload →
+          </Link>
         </div>
+
+        {/* Artworks Grid */}
+        <div className="flex items-baseline justify-between mb-6">
+          <h2 className="font-serif-display text-2xl sm:text-3xl font-semibold text-stone-900">
+            Your Artworks
+          </h2>
+          <span className="text-sm text-stone-500">{artworks.length} pieces</span>
+        </div>
+
+        {loading ? (
+          <div className="rounded-2xl border border-stone-200 bg-white p-12 text-center text-stone-500 text-sm">
+            Loading your artworks...
+          </div>
+        ) : artworks.length === 0 ? (
+          <div className="rounded-2xl border border-stone-200 bg-white p-12 text-center shadow-sm">
+            <p className="font-serif-display text-2xl font-semibold text-stone-900 mb-2">
+              No artworks uploaded yet
+            </p>
+            <p className="text-sm text-stone-500 mb-6">
+              Start building your studio collection by uploading your first piece.
+            </p>
+            <Link
+              to="/upload"
+              className="inline-block rounded-full bg-stone-900 px-6 py-2.5 text-sm font-medium text-stone-50 hover:bg-amber-900 transition-colors"
+            >
+              Upload Your Artwork
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {artworks.map((art) => (
+              <div
+                key={art._id}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm hover:shadow-lg transition-all duration-300"
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden bg-stone-100">
+                  <img
+                    src={`http://localhost:9000${art.image}`}
+                    alt={art.name}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-1">
+                      <h3 className="font-serif-display text-xl font-semibold text-stone-900 leading-snug">
+                        {art.name}
+                      </h3>
+                      <span className="text-sm font-semibold text-amber-900 shrink-0">
+                        {art.currency}
+                        {art.price}
+                      </span>
+                    </div>
+                    <p className="text-xs uppercase tracking-wider text-stone-400 font-medium mb-2">
+                      {art.category}
+                    </p>
+                    <p className="text-sm text-stone-600 line-clamp-2 leading-relaxed">
+                      {art.description}
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => confirmDelete(art._id)}
+                    className="mt-5 w-full rounded-full border border-red-200 bg-red-50/60 py-2 text-xs font-semibold text-red-700 hover:bg-red-600 hover:text-white transition-colors cursor-pointer"
+                  >
+                    Delete Artwork
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
-      <footer className="bg-gray-800 text-white text-center py-4 mt-auto">
-        <p>&copy; 2025 My Arts. All Rights Reserved.</p>
+      {/* Delete Confirmation Modal */}
+      {artworkToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 backdrop-blur-xs p-4">
+          <div className="w-full max-w-sm rounded-2xl border border-stone-200 bg-white p-6 shadow-xl">
+            <h3 className="font-serif-display text-2xl font-semibold text-stone-900 mb-2">
+              Delete Artwork?
+            </h3>
+            <p className="text-sm text-stone-600 mb-6">
+              This action cannot be undone. The piece will be permanently removed from your studio.
+            </p>
+            <div className="flex items-center justify-end gap-3">
+              <button
+                onClick={() => setArtworkToDelete(null)}
+                className="rounded-full border border-stone-300 px-5 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleDelete}
+                className="rounded-full bg-red-600 px-5 py-2 text-sm font-medium text-white hover:bg-red-700 transition-colors cursor-pointer"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <footer className="border-t border-stone-200 bg-white py-10 mt-auto">
+        <div className="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-500">
+          <span className="font-serif-display text-xl font-bold text-stone-900">ArtHive</span>
+          <p>&copy; {new Date().getFullYear()} ArtHive. All Rights Reserved.</p>
+        </div>
       </footer>
+
       <ChatButton />
     </div>
   );

@@ -130,29 +130,49 @@ const Profile = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto mt-10 p-4">
+    <div className="max-w-xl mx-auto mt-6">
       {user && !showDetails && (
         <div
-          className="flex items-center gap-4 p-4 border rounded-lg shadow-md cursor-pointer hover:bg-gray-100"
+          className="flex items-center justify-between gap-4 p-5 border border-stone-200 rounded-2xl bg-white shadow-sm cursor-pointer hover:border-amber-800/40 hover:shadow-md transition-all"
           onClick={() => setShowDetails(true)}
         >
-          <img
-            src={user.profilePicture || 'https://via.placeholder.com/40'}
-            alt="profile"
-            className="w-14 h-14 rounded-full object-cover"
-          />
-          <div>
-            <p className="font-semibold text-2xl">My Profile</p>
+          <div className="flex items-center gap-4">
+            <img
+              src={user.profilePicture || 'https://via.placeholder.com/40'}
+              alt="profile"
+              className="w-14 h-14 rounded-full object-cover border border-stone-200"
+            />
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-800">
+                Account
+              </span>
+              <p className="font-serif-display font-semibold text-2xl text-stone-900">
+                {user.username || 'My Profile'}
+              </p>
+              <p className="text-xs text-stone-500">{user.email}</p>
+            </div>
           </div>
+          <span className="text-sm font-medium text-amber-800">Edit →</span>
         </div>
       )}
 
       {user && showDetails && (
-        <div className="mt-4 p-6 border rounded-lg shadow-md bg-white">
-          <h2 className="text-center text-3xl font-bold mb-4">My Profile</h2>
+        <div className="mt-4 p-8 border border-stone-200 rounded-2xl shadow-sm bg-white">
+          <div className="text-center mb-6">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-800">
+              Account Details
+            </span>
+            <h2 className="font-serif-display text-3xl font-semibold text-stone-900 mt-1">
+              My Profile
+            </h2>
+          </div>
 
-          <div className='flex justify-center mb-4'>
-            <div onClick={() => filePickerRef.current.click()} className="w-52 h-52 relative">
+          <div className="flex justify-center mb-6">
+            <div
+              onClick={() => filePickerRef.current.click()}
+              className="w-36 h-36 relative cursor-pointer group"
+              title="Click to change profile picture"
+            >
               {imageFileUploadProgress && (
                 <CircularProgressbar
                   value={imageFileUploadProgress || 0}
@@ -167,45 +187,89 @@ const Profile = () => {
                       left: '0',
                     },
                     path: {
-                      stroke: `rgb(62, 152, 199, ${imageFileUploadProgress / 100})`,
+                      stroke: `rgba(154, 52, 18, ${imageFileUploadProgress / 100})`,
                     },
                   }}
                 />
               )}
               <img
-                className={`w-full h-full object-cover rounded-full ${imageFileUploadProgress && imageFileUploadProgress < 100 && 'opacity-25'}`}
+                className={`w-full h-full object-cover rounded-full border-2 border-stone-200 group-hover:border-amber-800 transition-colors ${
+                  imageFileUploadProgress && imageFileUploadProgress < 100 && 'opacity-25'
+                }`}
                 src={imageFileUrl || user.profilePicture}
                 alt="Profile"
               />
             </div>
           </div>
 
-          <input type="file" name="profilePicture" onChange={handleImageChange} ref={filePickerRef} hidden />
-          <input type="text" name="username" defaultValue={user.username} onChange={handleChange} className="w-full p-2 border mb-4 mt-4 rounded" placeholder="Username" />
-          <input type="email" name="email" defaultValue={user.email} onChange={handleChange} className="w-full p-2 border mb-4 rounded" placeholder="Email" />
-          <input type="password" name="password" defaultValue={formData.password} onChange={handleChange} className="w-full p-2 border mb-4 rounded" placeholder="New Password" />
-          
-          <div className="flex gap-2 flex-wrap">
-            <button onClick={handleUpdate} className="bg-blue-500 text-white px-4 py-2 rounded">Update Profile</button>
-            <button onClick={() => setShowDetails(false)} className="text-gray-500 underline ml-auto">Back</button>
+          <input
+            type="file"
+            name="profilePicture"
+            onChange={handleImageChange}
+            ref={filePickerRef}
+            hidden
+          />
+
+          <div className="space-y-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+                Username
+              </label>
+              <input
+                type="text"
+                name="username"
+                defaultValue={user.username}
+                onChange={handleChange}
+                className="w-full rounded-xl border border-stone-300 bg-[#faf8f5] px-4 py-3 text-sm text-stone-900 focus:border-amber-800 focus:bg-white focus:outline-none transition-colors"
+                placeholder="Username"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+                Email
+              </label>
+              <input
+                type="email"
+                name="email"
+                defaultValue={user.email}
+                onChange={handleChange}
+                className="w-full rounded-xl border border-stone-300 bg-[#faf8f5] px-4 py-3 text-sm text-stone-900 focus:border-amber-800 focus:bg-white focus:outline-none transition-colors"
+                placeholder="Email"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+                New Password
+              </label>
+              <input
+                type="password"
+                name="password"
+                defaultValue={formData.password}
+                onChange={handleChange}
+                className="w-full rounded-xl border border-stone-300 bg-[#faf8f5] px-4 py-3 text-sm text-stone-900 focus:border-amber-800 focus:bg-white focus:outline-none transition-colors"
+                placeholder="Leave blank to keep current"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 mt-6">
+            <button
+              onClick={handleUpdate}
+              className="rounded-full bg-stone-900 text-stone-50 px-6 py-2.5 text-sm font-medium hover:bg-amber-900 transition-colors cursor-pointer"
+            >
+              Update Profile
+            </button>
+            <button
+              onClick={() => setShowDetails(false)}
+              className="ml-auto text-sm font-medium text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
+            >
+              Back
+            </button>
           </div>
         </div>
       )}
-      {/* {updateUserSuccess && <Alert className='mt-5 text-green-500'>{updateUserSuccess}</Alert>} */}
-
-      {/* <Modal show={showModal} onClose={() => setShowModal(false)} popup size="md">
-        <Modal.Header />
-        <Modal.Body>
-          <div className="text-center">
-            <HiOutlineExclamationCircle className="h-14 w-14 text-gray-400 mb-4 mx-auto" />
-            <h3 className="mb-5 text-lg text-gray-500">Are you sure you want to delete your account?</h3>
-            <div className="flex justify-center gap-4">
-              <Button onClick={handleDelete}>Yes, I am Sure!!</Button>
-              <Button onClick={() => setShowModal(false)}>No, Cancel</Button>
-            </div>
-          </div>
-        </Modal.Body>
-      </Modal> */}
     </div>
   );
 };

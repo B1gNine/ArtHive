@@ -1,57 +1,126 @@
-import { NavLink } from 'react-router-dom';
-import Navbar from '../components/Navbar';
+import { Link } from 'react-router-dom';
 import ChatButton from './ChatButton';
 import { useSelector } from 'react-redux';
 
+const PILLARS = [
+  {
+    title: 'Wide Range of Artworks',
+    description:
+      'From contemporary to classical, we bring together diverse styles and mediums to suit every taste and space.',
+  },
+  {
+    title: 'Verified Artists & Sellers',
+    description:
+      'We ensure authenticity by working with reputable independent artists, studios, and galleries.',
+  },
+  {
+    title: 'Direct Connection',
+    description:
+      'Message creators directly, learn the story behind each piece, and commission or collect with confidence.',
+  },
+  {
+    title: 'Supportive Community',
+    description:
+      'More than a marketplace, ArtHive is a thriving community that celebrates creativity and artistic expression.',
+  },
+];
+
 const About = () => {
-   const user = useSelector((state) => state.user.currentUser);
+  const user = useSelector((state) => state.user.currentUser);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      
-      <section className="py-12">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl text-center font-bold mb-8">About US</h2>
-          <div className="flex flex-col md:flex-row gap-8 items-center justify-center">
-            <div className="md:w-1/2">
-              <h3 className="text-2xl font-semibold mb-4">Connecting Artists with Collectors</h3>
-              <p className="text-lg text-gray-600 ">
-              At ArtHive, we believe that art is more than just a visual experience—it is a connection between the creator and the admirer. Every artwork tells a story, and we are here to make sure that story reaches the right audience. Our platform is built to bridge the gap between talented artists and passionate buyers, creating a space where creativity thrives and artwork finds its true home.
-              </p>
-              <h3 className='text-xl font-semibold'>A Marketplace for Art Enthusiasts</h3>
-              <p className="text-lg text-gray-600">
-              Whether you are an artist looking to showcase your work or a collector searching for the perfect piece, our platform makes the buying and selling of art seamless and rewarding. We provide a space where sellers can present their creations to a global audience, while buyers can explore and purchase original artworks with ease.
-              </p>
-              <p className="text-lg text-gray-600">
-              Our categories span across paintings, sculptures, photography, prints, and more, ensuring that every artistic style and preference is represented. With curated collections and a smooth browsing experience, finding and acquiring art has never been easier.
-              </p>
-              <h3 className='text-xl font-semibold'>Empowering Artists, Simplifying Sales</h3>
-              <p className="text-lg text-gray-600">
-              For artists, we offer more than just a marketplace—we provide an opportunity to turn passion into profit. By giving sellers full control over their listings, pricing, and customer interactions, we empower creatives to grow their brand and reach collectors who truly appreciate their work. Whether you’re an emerging artist or an established name, [Your Website Name] is the perfect place to showcase your talent.
-              </p>
-              <h3 className='text-xl font-semibold'>A Trusted Space for Art Collectors</h3>
-              <p className="text-lg text-gray-600">
-              For buyers, we ensure a smooth and secure purchasing experience. We carefully verify sellers and provide detailed descriptions, high-quality images, and background information on every artwork. Our goal is to help you find pieces that inspire, elevate your space, and hold long-term value. With secure transactions and reliable customer support, you can buy with confidence.
-              </p><br/>
-              <h2 className='text-2xl font-semibold'>Why Choose Us?</h2><br/>
-              <ul className="text-lg text-gray-600">
-                <li>A Wide Range of Artworks – From contemporary to classical, we bring together diverse styles and categories to suit every taste.</li>
-                <li>Verified Sellers – We ensure authenticity by working with reputable artists and art dealers.</li>
-                <li>Secure Transactions – Our payment system is safe, ensuring a hassle-free experience for buyers and sellers.</li>
-                <li>A Supportive Community – More than just a marketplace, we are a thriving community that celebrates creativity and artistic expression.</li>
-              </ul>
-              <p className="text-lg text-gray-600">
-              At ArtHive, we are redefining the way art is bought and sold. Whether you’re here to sell your masterpieces or to find the next great addition to your collection, we welcome you to join our growing network of artists and collectors.
-              </p>
-              <p className="text-lg text-gray-600">Discover. Connect. Collect. Welcome to the future of buying and selling art.</p>
-            </div>
+    <div className="min-h-screen flex flex-col bg-[#faf8f5] text-stone-900 pb-20 md:pb-0">
+      <section className="mx-auto max-w-5xl w-full px-6 py-16 md:py-20">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-amber-800 mb-3">
+            Our Story
+          </span>
+          <h1 className="font-serif-display text-4xl sm:text-5xl font-semibold text-stone-900 mb-4">
+            Connecting Artists with Collectors
+          </h1>
+          <p className="text-stone-600 leading-relaxed">
+            Every artwork tells a story. ArtHive bridges the gap between visionary creators and
+            passionate collectors, creating a space where creativity thrives.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          <div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
+            <h2 className="font-serif-display text-2xl font-semibold text-stone-900 mb-3">
+              A Marketplace for Art Enthusiasts
+            </h2>
+            <p className="text-sm text-stone-600 leading-relaxed mb-4">
+              Whether you are an artist looking to showcase your work or a collector searching for
+              the perfect piece, ArtHive makes discovering and acquiring original art seamless and
+              rewarding.
+            </p>
+            <p className="text-sm text-stone-600 leading-relaxed">
+              Our curated categories span painting, sculpture, photography, drawing, architecture,
+              and printmaking—ensuring every artistic style finds its audience.
+            </p>
           </div>
+
+          <div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
+            <h2 className="font-serif-display text-2xl font-semibold text-stone-900 mb-3">
+              Empowering Independent Creators
+            </h2>
+            <p className="text-sm text-stone-600 leading-relaxed mb-4">
+              We give sellers full control over their listings, pricing, and collector
+              conversations—empowering creatives to grow their brand and reach admirers worldwide.
+            </p>
+            <p className="text-sm text-stone-600 leading-relaxed">
+              For collectors, we provide detailed descriptions, high-resolution imagery, and direct
+              artist communication so you can collect with confidence.
+            </p>
+          </div>
+        </div>
+
+        <div className="mb-16">
+          <h2 className="font-serif-display text-3xl font-semibold text-center text-stone-900 mb-10">
+            Why Choose ArtHive
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {PILLARS.map((pillar, idx) => (
+              <div
+                key={pillar.title}
+                className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-sm"
+              >
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-800">
+                  0{idx + 1}
+                </span>
+                <h3 className="font-serif-display text-xl font-semibold text-stone-900 mt-1 mb-2">
+                  {pillar.title}
+                </h3>
+                <p className="text-sm text-stone-600 leading-relaxed">{pillar.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-2xl bg-stone-900 text-stone-50 p-10 text-center">
+          <h2 className="font-serif-display text-3xl font-semibold mb-3">
+            Discover. Connect. Collect.
+          </h2>
+          <p className="text-stone-300 max-w-xl mx-auto text-sm leading-relaxed mb-6">
+            Join our growing network of artists and collectors redefining how original art is
+            discovered and shared.
+          </p>
+          <Link
+            to="/collection"
+            className="inline-block rounded-full bg-white px-7 py-3 text-sm font-medium text-stone-900 hover:bg-amber-100 transition-colors"
+          >
+            Browse Collections
+          </Link>
         </div>
       </section>
 
-      <footer className="bg-gray-800 text-white text-center py-4 mt-auto">
-        <p>&copy; 2025 My Arts. All Rights Reserved.</p>
+      <footer className="border-t border-stone-200 bg-white py-10 mt-auto">
+        <div className="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-500">
+          <span className="font-serif-display text-xl font-bold text-stone-900">ArtHive</span>
+          <p>&copy; {new Date().getFullYear()} ArtHive. All Rights Reserved.</p>
+        </div>
       </footer>
+
       {user && <ChatButton />}
     </div>
   );

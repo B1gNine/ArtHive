@@ -227,131 +227,171 @@ const Chat = () => {
   };
 
   const renderInbox = () => (
-    <div className="max-w-md mx-auto mt-10">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-bold">Inbox</h2>
-        <button
-          onClick={() => navigate(-1)}
-          className="text-3xl text-gray-600 hover:text-blue-500"
-        >
-          ×
-        </button>
-      </div>
-
-      {conversations.length === 0 ? (
-        <p className="text-center text-gray-400">No message</p>
-      ) : (
-        conversations.map((conv, i) => (
-          <div
-            key={i}
-            onClick={() => setReceiver(conv.user._id)}
-            className="flex items-center gap-4 p-4 bg-white border-b hover:bg-gray-100 cursor-pointer rounded-lg shadow-sm mb-2"
-          >
-            <img
-              src={conv.user.profilePicture}
-              alt="Profile"
-              className="w-10 h-10 rounded-full"
-            />
-            <div className="flex-1">
-              <p className="font-semibold flex items-center justify-between">
-                {conv.user.username}
-                {conv.lastMessage?.receiver === user._id && !conv.lastMessage?.isRead && (
-                  <span className="w-2 h-2 bg-blue-500 rounded-full ml-2"></span>
-                )}
-              </p>
-              <p className="text-sm text-gray-500 truncate w-60">
-                {conv.lastMessage?.text}
-              </p>
-            </div>
+    <div className="min-h-[calc(100vh-4.5rem)] bg-[#faf8f5] text-stone-900 py-10 px-4 pb-24 md:pb-10">
+      <div className="max-w-xl mx-auto">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-800">
+              Direct Messages
+            </span>
+            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-stone-900">
+              Inbox
+            </h2>
           </div>
-        ))
-      )}
+          <button
+            onClick={() => navigate(-1)}
+            className="h-10 w-10 rounded-full border border-stone-200 bg-white flex items-center justify-center text-2xl text-stone-600 hover:text-stone-900 hover:border-stone-400 transition-colors cursor-pointer"
+            title="Close"
+          >
+            ×
+          </button>
+        </div>
+
+        {conversations.length === 0 ? (
+          <div className="rounded-2xl border border-stone-200 bg-white p-12 text-center shadow-sm">
+            <p className="font-serif-display text-2xl font-semibold text-stone-900 mb-1">
+              No messages yet
+            </p>
+            <p className="text-sm text-stone-500">
+              Start a conversation from any artwork page.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-2.5">
+            {conversations.map((conv, i) => (
+              <div
+                key={i}
+                onClick={() => setReceiver(conv.user._id)}
+                className="flex items-center gap-4 p-4 bg-white border border-stone-200/90 hover:border-amber-800/40 hover:shadow-md cursor-pointer rounded-2xl shadow-sm transition-all"
+              >
+                <img
+                  src={conv.user.profilePicture}
+                  alt="Profile"
+                  className="w-11 h-11 rounded-full object-cover border border-stone-200"
+                />
+                <div className="flex-1 min-w-0">
+                  <p className="font-semibold text-stone-900 flex items-center justify-between">
+                    <span className="truncate">{conv.user.username}</span>
+                    {conv.lastMessage?.receiver === user._id && !conv.lastMessage?.isRead && (
+                      <span className="w-2.5 h-2.5 bg-amber-700 rounded-full ml-2 shrink-0"></span>
+                    )}
+                  </p>
+                  <p className="text-sm text-stone-500 truncate">
+                    {conv.lastMessage?.text}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 
   const renderChatView = () => (
-    <div className="max-w-xl mx-auto h-[80vh] flex flex-col">
-      <div className="flex items-center justify-center gap-2 border-b py-4">
-        {chatUser && (
-          <>
-            <img src={chatUser.profilePicture} alt="Profile" className="w-8 h-8 rounded-full" />
-            <span className="text-lg font-semibold">{chatUser.username}</span>
-          </>
-        )}
-      </div>
+    <div className="min-h-[calc(100vh-4.5rem)] bg-[#faf8f5] text-stone-900 py-6 px-4 pb-24 md:pb-6">
+      <div className="max-w-2xl mx-auto h-[80vh] flex flex-col rounded-2xl border border-stone-200 bg-white shadow-sm overflow-hidden">
+        <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4 bg-white">
+          <button
+            onClick={() => setReceiver(null)}
+            className="text-stone-600 hover:text-stone-900 text-xl p-2 rounded-full hover:bg-stone-100 transition-colors cursor-pointer"
+            title="Back to inbox"
+          >
+            <FiArrowLeft />
+          </button>
+          <div className="flex items-center gap-2.5">
+            {chatUser && (
+              <>
+                <img
+                  src={chatUser.profilePicture}
+                  alt="Profile"
+                  className="w-9 h-9 rounded-full object-cover border border-stone-200"
+                />
+                <span className="font-serif-display text-xl font-semibold text-stone-900">
+                  {chatUser.username}
+                </span>
+              </>
+            )}
+          </div>
+          <div className="w-9" />
+        </div>
 
-      <div className="flex-1 overflow-y-auto p-4">
-        {messages.length === 0 ? (
-          <div className="text-center text-gray-400 mt-10">Start a conversation</div>
-        ) : (
-          messages.map((msg) => {
-            const isLastSentByUser =
-              msg.sender === user._id &&
-              [...messages].reverse().find((m) => m.sender === user._id)?._id === msg._id;
-
-            return (
-              <div
-                key={msg._id}
-                className={`mb-2 flex flex-col ${msg.sender === user._id ? "items-end" : "items-start"}`}
-                onContextMenu={(e) => {
-                  e.preventDefault();
-                  deleteMessage(msg._id);
-                }}
-                onTouchStart={(e) => {
-                  const timeout = setTimeout(() => deleteMessage(msg._id), 800);
-                  e.target.addEventListener("touchend", () => clearTimeout(timeout), {
-                    once: true,
-                  });
-                }}
-              >
-                <div
-                  className={`inline-block px-4 py-2 rounded-2xl max-w-xs ${
-                    msg.sender === user._id ? "bg-blue-500 text-white" : "bg-gray-200 text-black"
-                  }`}
-                >
-                  {msg.text}
-                </div>
-
-                {isLastSentByUser && (
-                  <span className="text-xs text-gray-400 mt-1 pr-2">
-                    {msg.isRead ? "seen" : "sent"}
-                  </span>
-                )}
-              </div>
-            );
-          })
-        )}
-        <div ref={messagesEndRef} />
-      </div>
-
-      <div className="flex items-center gap-2 p-4">
-        <button
-          onClick={() => setReceiver(null)}
-          className="text-blue-600 text-2xl p-2 rounded hover:bg-gray-100 transition"
-          title="Back to inbox"
-        >
-          <FiArrowLeft />
-        </button>
-        <input
-          placeholder="Message"
-          className="flex-1 border rounded-xl p-2"
-          value={newMessage}
-          onChange={(e) => setNewMessage(e.target.value)}
-        />
-        <button
-          onClick={sendMessage}
-          className="bg-blue-600 text-white px-4 py-2 rounded-xl"
-          disabled={loading}
-        >
-          {loading ? (
-            <div className="flex items-center gap-2">
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-              Sending
+        <div className="flex-1 overflow-y-auto p-5 bg-[#faf8f5]/50 space-y-2">
+          {messages.length === 0 ? (
+            <div className="text-center text-stone-400 mt-16 text-sm">
+              Start a conversation
             </div>
           ) : (
-            "Send"
+            messages.map((msg) => {
+              const isLastSentByUser =
+                msg.sender === user._id &&
+                [...messages].reverse().find((m) => m.sender === user._id)?._id === msg._id;
+
+              return (
+                <div
+                  key={msg._id}
+                  className={`flex flex-col ${msg.sender === user._id ? "items-end" : "items-start"}`}
+                  onContextMenu={(e) => {
+                    e.preventDefault();
+                    deleteMessage(msg._id);
+                  }}
+                  onTouchStart={(e) => {
+                    const timeout = setTimeout(() => deleteMessage(msg._id), 800);
+                    e.target.addEventListener("touchend", () => clearTimeout(timeout), {
+                      once: true,
+                    });
+                  }}
+                >
+                  <div
+                    className={`inline-block px-4 py-2.5 rounded-2xl max-w-xs sm:max-w-sm text-sm leading-relaxed ${
+                      msg.sender === user._id
+                        ? "bg-stone-900 text-stone-50 rounded-br-sm"
+                        : "bg-white border border-stone-200 text-stone-900 rounded-bl-sm shadow-xs"
+                    }`}
+                  >
+                    {msg.text}
+                  </div>
+
+                  {isLastSentByUser && (
+                    <span className="text-[11px] text-stone-400 mt-1 pr-1">
+                      {msg.isRead ? "seen" : "sent"}
+                    </span>
+                  )}
+                </div>
+              );
+            })
           )}
-        </button>
+          <div ref={messagesEndRef} />
+        </div>
+
+        <div className="flex items-center gap-2.5 p-4 border-t border-stone-200 bg-white">
+          <input
+            placeholder="Write a message..."
+            className="flex-1 rounded-full border border-stone-300 bg-[#faf8f5] px-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-800 focus:bg-white focus:outline-none transition-colors"
+            value={newMessage}
+            onChange={(e) => setNewMessage(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+              }
+            }}
+          />
+          <button
+            onClick={sendMessage}
+            className="bg-stone-900 hover:bg-amber-900 text-stone-50 px-5 py-2.5 rounded-full text-sm font-medium transition-colors disabled:opacity-60 cursor-pointer"
+            disabled={loading}
+          >
+            {loading ? (
+              <div className="flex items-center gap-2">
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                <span>Sending</span>
+              </div>
+            ) : (
+              "Send"
+            )}
+          </button>
+        </div>
       </div>
     </div>
   );

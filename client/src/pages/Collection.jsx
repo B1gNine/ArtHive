@@ -1,126 +1,103 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import axios from 'axios';
 import ChatButton from './ChatButton';
 import { useSelector } from 'react-redux';
 
+const CATEGORIES = [
+  {
+    name: 'Photography',
+    description: 'Capturing fleeting moments, light, and untold stories through the lens.',
+    image: '/images/photography.jpg',
+  },
+  {
+    name: 'Drawing',
+    description: 'Intimate works created with graphite, charcoal, ink, and paper.',
+    image: '/images/drawing.jpg',
+  },
+  {
+    name: 'Painting',
+    description: 'Expressive brushwork and vibrant pigments on canvas and panel.',
+    image: '/images/painting.jpg',
+  },
+  {
+    name: 'Sculpture',
+    description: 'Three-dimensional works shaped from stone, metal, clay, and wood.',
+    image: '/images/sculpture.jpg',
+  },
+  {
+    name: 'Architecture',
+    description: 'The art and science of designing inspiring spaces and structures.',
+    image: '/images/architecture.jpg',
+  },
+  {
+    name: 'Printmaking',
+    description: 'Hand-pulled editions, etchings, lithographs, and screen prints.',
+    image: '/images/printmaking.jpg',
+  },
+];
+
 const Collection = () => {
   const user = useSelector((state) => state.user.currentUser);
-  const [categories, setCategories] = useState([
-    { 
-      name: 'Photography', 
-      description: 'Capturing moments through the lens.', 
-      image: '/images/photography.jpg' 
-    },
-    { 
-      name: 'Drawing', 
-      description: 'Art created with pencil and paper.', 
-      image: '/images/drawing.jpg' 
-    },
-    { 
-      name: 'Painting', 
-      description: 'Vibrant colors on canvas.', 
-      image: '/images/painting.jpg' 
-    },
-    { 
-      name: 'Sculpture', 
-      description: 'Three-dimensional art form that involves shaping materials into objects.', 
-      image: '/images/sculpture.jpg' 
-    },
-    { 
-      name: 'Architecture', 
-      description: 'The art and science of designing and building structures, as distinguished from the skills associated with construction.', 
-      image: '/images/architecture.jpg' 
-    },
-    { 
-      name: 'Printmaking', 
-      description: 'An art form that involves transferring an image from a template onto a surface, usually paper or fabric.', 
-      image: '/images/printmaking.jpg' 
-    }
-  ]);
-  
-  const [projectsData, setProjectsData] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState("");
-
-  const fetchArtworksByCategory = async (category) => {
-    try {
-      const response = await axios.get(`http://localhost:9000/api/artworks/category/${category}`);
-      setProjectsData(response.data);
-      setSelectedCategory(category);
-    } catch (error) {
-      console.error('Error fetching artwork data:', error);
-    }
-  };
-
-  const handleCategoryClick = (category) => {
-    fetchArtworksByCategory(category);
-  };
+  const [categories] = useState(CATEGORIES);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      
-      <section className="py-12">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl text-center font-bold mb-8">Collections</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {categories.map((category, index) => (
-              <div key={index} className="group relative cursor-pointer">
-                <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                  <img 
-                    src= {category.image} 
-                    className= "w-full h-48 object-cover" 
-                  />
-                  <div className="p-4">
-                    <h3 className="text-xl font-semibold mb-2">{category.name}</h3>
-                    <p className="text-gray-600">{category.description}</p>
-                    <NavLink 
-                      to={`/collections/${category.name.toLowerCase()}`} 
-                      className="text-blue-500 hover:underline mt-4 inline-block"
-                    >
-                      Explore more
-                    </NavLink>
-                  </div>
-                </div>
+    <div className="min-h-screen flex flex-col bg-[#faf8f5] text-stone-900 pb-20 md:pb-0">
+      <section className="mx-auto max-w-6xl w-full px-6 py-16">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-amber-800 mb-3">
+            Curated Mediums
+          </span>
+          <h1 className="font-serif-display text-4xl sm:text-5xl font-semibold text-stone-900 mb-4">
+            Explore Our Collections
+          </h1>
+          <p className="text-stone-600 leading-relaxed">
+            Browse original artworks across six foundational disciplines, crafted by independent
+            artists and studios.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {categories.map((category) => (
+            <NavLink
+              key={category.name}
+              to={`/collections/${category.name.toLowerCase()}`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm hover:shadow-xl transition-all duration-300"
+            >
+              <div className="aspect-[4/3] w-full overflow-hidden bg-stone-100">
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
-            ))}
-          </div>
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <h2 className="font-serif-display text-2xl font-semibold text-stone-900 mb-2">
+                    {category.name}
+                  </h2>
+                  <p className="text-sm text-stone-600 leading-relaxed">
+                    {category.description}
+                  </p>
+                </div>
+                <span className="mt-5 inline-flex items-center text-sm font-semibold text-amber-800 group-hover:text-amber-950 transition-colors">
+                  Explore collection
+                  <span className="ml-1.5 transition-transform duration-200 group-hover:translate-x-1">
+                    →
+                  </span>
+                </span>
+              </div>
+            </NavLink>
+          ))}
         </div>
       </section>
 
-      {projectsData.length > 0 && (
-        <section className="py-12">
-          <div className="container mx-auto px-4">
-            <h2 className="text-3xl text-center font-bold mb-8">Artworks in {projectsData[0]?.category}</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {projectsData.map((project, index) => (
-                <div key={index} className="group relative">
-                  <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                    <img 
-                      src={project.image} 
-                      alt={`Project ${index + 1}`}
-                      className="w-full h-48 object-cover"
-                    />
-                    <div className="p-4">
-                      <h3 className="text-xl font-semibold mb-2">{project.name}</h3>
-                      <p className="text-gray-600">{project.description}</p>
-                      <NavLink 
-                        to={`/artwork/${project._id}`} 
-                        className="text-blue-500 hover:underline mt-4 inline-block"
-                      >
-                        View Project
-                      </NavLink>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <footer className="bg-gray-800 text-white text-center py-4 mt-auto">
-        <p>&copy; 2025 My Arts. All Rights Reserved.</p>
+      <footer className="border-t border-stone-200 bg-white py-10 mt-auto">
+        <div className="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-500">
+          <span className="font-serif-display text-xl font-bold text-stone-900">ArtHive</span>
+          <p>&copy; {new Date().getFullYear()} ArtHive. All Rights Reserved.</p>
+        </div>
       </footer>
+
       {user && <ChatButton />}
     </div>
   );

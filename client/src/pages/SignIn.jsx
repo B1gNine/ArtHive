@@ -84,17 +84,30 @@ const Login = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+    <div className="min-h-[calc(100vh-4.5rem)] flex items-center justify-center bg-[#faf8f5] px-4 py-12 pb-24 md:pb-12">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md p-6 bg-gray-100 shadow-sm rounded-lg space-y-4"
+        className="w-full max-w-md p-8 bg-white border border-stone-200 shadow-sm rounded-2xl space-y-5"
       >
-        <h2 className="text-2xl font-semibold text-center mb-4">Login</h2>
+        <div className="text-center">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-800">
+            Welcome Back
+          </span>
+          <h2 className="font-serif-display text-3xl font-semibold text-stone-900 mt-1">
+            Sign In
+          </h2>
+        </div>
 
-        {error && <p className="text-red-500 text-center">{error}</p>}
+        {error && (
+          <p className="rounded-xl bg-red-50 border border-red-200 px-4 py-2.5 text-sm text-red-700 text-center">
+            {error}
+          </p>
+        )}
 
-        <div className="relative mb-4">
-        <label className="block text-sm font-medium">Email</label>
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+            Email
+          </label>
           <input
             type="email"
             name="email"
@@ -102,12 +115,14 @@ const Login = () => {
             value={formData.email}
             onChange={handleChange}
             required
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+            className="w-full rounded-xl border border-stone-300 bg-[#faf8f5] px-4 py-3 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-800 focus:bg-white focus:outline-none transition-colors"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium">Password</label>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">
+            Password
+          </label>
           <div className="relative">
             <input
               type={showPassword ? "text" : "password"}
@@ -115,54 +130,49 @@ const Login = () => {
               value={formData.password}
               onChange={handleChange}
               required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+              className="w-full rounded-xl border border-stone-300 bg-[#faf8f5] px-4 py-3 pr-11 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-800 focus:bg-white focus:outline-none transition-colors"
               placeholder="Enter your Password"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
+              className="absolute right-3.5 top-1/2 transform -translate-y-1/2 text-stone-500 hover:text-stone-800 focus:outline-none cursor-pointer"
             >
-              {showPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
+              {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
             </button>
-            {/* {errors.password && (
-              <p className="text-red-500 text-sm">{errors.password}</p>
-            )} */}
           </div>
         </div>
 
         <button
           type="submit"
-          className="w-full bg-blue-500 text-white py-2 rounded-full hover:bg-blue-600 transition flex items-center justify-center h-11"
+          className="w-full rounded-full bg-stone-900 text-stone-50 py-3.5 text-sm font-medium hover:bg-amber-900 transition-colors flex items-center justify-center shadow-sm cursor-pointer"
           disabled={loading}
         >
           {loading ? (
             <div className="flex items-center gap-2">
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-              Logging in
+              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              Signing in...
             </div>
           ) : (
-            "Login"
+            "Sign In"
           )}
         </button>
 
-        {/* <OAuth /> */}
-
-        <div className="text-center justify-between items-center mb-4 text-sm">
-          <Link to="/forgot-password" className="text-blue-400">
+        <div className="text-center text-sm">
+          <Link to="/forgot-password" className="text-amber-800 hover:underline font-medium">
             Forgot password?
           </Link>
         </div>
 
-        <p className="text-center text-sm mt-4">
-          Don't have an account?{" "}
-          <Link to="/choose-account" className="text-blue-400">
-            Sign UP
+        <p className="text-center text-sm text-stone-600">
+          Don&apos;t have an account?{" "}
+          <Link to="/choose-account" className="font-semibold text-amber-800 hover:underline">
+            Join ArtHive
           </Link>
         </p>
       </form>
       {alertMessage && (
-        <div className="absolute top-4 bg-green-500 text-white py-2 px-4 rounded shadow">
+        <div className="fixed top-4 bg-emerald-600 text-white py-2 px-4 rounded-xl shadow">
           {alertMessage}
         </div>
       )}

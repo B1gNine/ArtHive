@@ -1,1 +1,53 @@
 @import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #faf8f5;
+    --bg-surface: #ffffff;
+    --ink-primary: #18181b;
+    --ink-secondary: #57534e;
+    --accent-terracotta: #9a3412;
+    --accent-gold: #b45309;
+    --border-subtle: #e7e2da;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Editorial Toastify Overrides */
+.Toastify__toast-container {
+  z-index: 9999;
+}
+
+.Toastify__progress-bar--success {
+  background: #15803d !important;
+}
+
+.Toastify__progress-bar--error {
+  background: #b91c1c !important;
+}
+
+.Toastify__progress-bar--info {
+  background: #9a3412 !important;
+}
+
+.Toastify__close-button {
+  color: #78716c !important;
+  opacity: 0.8 !important;
+}
+
+.Toastify__close-button:hover {
+  color: #18181b !important;
+  opacity: 1 !important;
+}

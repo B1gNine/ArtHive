@@ -73,42 +73,44 @@ const Settings = () => {
   };
 
   return (
-    <div className="flex flex-col bg-gray-100 justify-between min-h-screen p-6 pb-20">
-      <div>
+    <div className="flex flex-col bg-[#faf8f5] text-stone-900 justify-between min-h-screen p-6 pb-24 md:pb-12">
+      <div className="mx-auto max-w-3xl w-full">
         <Profile />
       </div>
 
-      <div className="mt-auto self-start flex gap-2">
+      <div className="mx-auto max-w-3xl w-full mt-8 pt-6 border-t border-stone-200 flex flex-wrap gap-3">
         <button
           onClick={() => setShowLogoutModal(true)}
-          className="bg-yellow-500 text-white px-4 py-2 rounded-lg"
+          className="rounded-full border border-stone-300 bg-white px-5 py-2.5 text-sm font-medium text-stone-800 hover:border-stone-900 transition-colors cursor-pointer"
         >
           Logout
         </button>
         <button
           onClick={handleDelete}
-          className="bg-red-500 text-white px-4 py-2 rounded-lg"
+          className="rounded-full border border-red-200 bg-red-50 px-5 py-2.5 text-sm font-medium text-red-700 hover:bg-red-600 hover:text-white transition-colors cursor-pointer"
         >
           Delete Account
         </button>
       </div>
 
       {showLogoutModal && (
-        <div className="fixed inset-0 flex items-center justify-center z-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg text-center space-y-4 w-100">
-            <h2 className="text-md">Are you sure you want to logout?</h2>
-            <div className="flex justify-center gap-4">
+        <div className="fixed inset-0 flex items-center justify-center bg-stone-950/50 backdrop-blur-xs z-50 p-4">
+          <div className="bg-white border border-stone-200 p-6 rounded-2xl shadow-xl text-center space-y-5 w-full max-w-sm">
+            <h2 className="font-serif-display text-2xl font-semibold text-stone-900">
+              Sign out of ArtHive?
+            </h2>
+            <div className="flex justify-center gap-3">
               <button
                 onClick={() => setShowLogoutModal(false)}
-                className="bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 py-2 rounded"
+                className="rounded-full border border-stone-300 px-5 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
               >
-                No
+                Cancel
               </button>
               <button
                 onClick={confirmLogout}
-                className="bg-red-500 hover:bg-red-700 text-white px-4 py-2 rounded"
+                className="rounded-full bg-stone-900 hover:bg-amber-900 text-white px-5 py-2 text-sm font-medium transition-colors cursor-pointer"
               >
-                Yes
+                Sign Out
               </button>
             </div>
           </div>
