@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const SellerApplication = require('../models/sellerApplication.model'); 
+const SellerApplication = require('../models/sellerApplication.model');
 const User = require('../models/user.model');
 const Artwork = require('../models/uploadArt.model');
 // const Report = require('../models/report.model');
